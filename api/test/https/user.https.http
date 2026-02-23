@@ -1,0 +1,60 @@
+@restClient.ignoreSslCertificateErrors = true
+
+### REGISTER USER
+POST https://localhost:3000/api/v1/user/register HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "fullName": "Test User",
+    "description": "test description",
+    "email": "testuser@test.com",
+    "password": "password123"
+}
+
+### LOGIN USER
+POST https://localhost:3000/api/v1/user/login HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "testuser@test.com",
+    "password": "password123"
+}
+
+### GET ALL USERS
+GET https://localhost:3000/api/v1/user HTTP/1.1
+Authorization: Bearer TU_TOKEN_AQUI
+
+### GET USER BY ID
+GET https://localhost:3000/api/v1/user/6998488c37374329940d7d14 HTTP/1.1
+Authorization: Bearer TU_TOKEN_AQUI
+
+### CREATE NEW USER
+POST https://localhost:3000/api/v1/user HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+{
+    "username": "newuser",
+    "fullName": "New User",
+    "description": "test description",
+    "email": "newuser@test.com",
+    "password": "password123"
+}
+
+### UPDATE USER
+PUT https://localhost:3000/api/v1/user/6998488c37374329940d7d14 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+{
+    "username": "updateduser",
+    "fullName": "Updated User",
+    "description": "updated description",
+    "email": "updated@test.com",
+    "password": "newpassword123"
+}
+
+### DELETE USER
+DELETE https://localhost:3000/api/v1/user/6998488c37374329940d7d14 HTTP/1.1
+Authorization: Bearer TU_TOKEN_AQUI

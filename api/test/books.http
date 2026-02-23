@@ -1,0 +1,36 @@
+### GET ALL BOOKS
+GET http://localhost:3000/api/v1/books/ HTTP/1.1
+
+### GET BY ID
+GET http://localhost:3000/api/v1/books/6998488c37374329940d7d14 HTTP/1.1
+
+### POST
+POST http://localhost:3000/api/v1/books HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTk4NTE3ZjQzOWIyNDM4MDQ3NjI4MDYiLCJpYXQiOjE3NzE1OTAwMTUsImV4cCI6MTc3MTU5NzIxNX0.iB0K1z4yp5Sec0JHXJ3CZzJqz8NJtIk7iMUaDrhltY8
+
+{
+    "tittle": "El despertar",
+    "writter": "Ron Weasley",
+    "solds": 2022,
+    "year": 2011,
+    "deleted": false
+}
+
+### PUT 
+PUT http://localhost:3000/api/v1/books/6998488c37374329940d7d14 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTk4NTE3ZjQzOWIyNDM4MDQ3NjI4MDYiLCJpYXQiOjE3NzE1OTAwMTUsImV4cCI6MTc3MTU5NzIxNX0.iB0K1z4yp5Sec0JHXJ3CZzJqz8NJtIk7iMUaDrhltY8
+
+{
+    "tittle": "El despertar",
+    "writter": "Ron Weasley",
+    "solds": 2022,
+    "year": 2013,
+    "deleted": false
+}
+
+### DELETE
+DELETE http://localhost:3000/api/v1/books/6998488c37374329940d7d14 HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTk4NTE3ZjQzOWIyNDM4MDQ3NjI4MDYiLCJpYXQiOjE3NzE1OTAwMTUsImV4cCI6MTc3MTU5NzIxNX0.iB0K1z4yp5Sec0JHXJ3CZzJqz8NJtIk7iMUaDrhltY8
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat WebSocket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #messages {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+
+        .message {
+            margin: 5px 0;
+            padding: 5px;
+            border-bottom: 1px dotted #ddd;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 5px;
+        }
+
+        #message {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #contador {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Chat WebSocket</h1>
+    <div id="contador">Usuarios conectados: 0</div>
+    
+    <div id="messages"></div>
+
+    <div class="input-area">
+        <input 
+            type="text" 
+            id="message" 
+            placeholder="Escribe tu mensaje..." 
+            onkeypress="if(event.key==='Enter') sendMessage()"
+        >
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+
+    <script>
+        const socket = new WebSocket('ws://localhost:8080');
+        let usuariosConectados = 0;
+
+        socket.addEventListener('open', () => {
+            console.log('✅ Conectado al servidor WebSocket');
+            addSystemMessage('Conectado al servidor');
+        });
+
+        socket.addEventListener('message', (event) => {
+            try {
+                const mensaje = JSON.parse(event.data);
+                
+                switch (mensaje.tipo) {
+                    case 'bienvenida':
+                        addSystemMessage(mensaje.mensaje);
+                        usuariosConectados = mensaje.usuariosConectados;
+                        updateUserCount();
+                        break;
+
+                    case 'usuarios':
+                        usuariosConectados = mensaje.usuariosConectados;
+                        updateUserCount();
+                        break;
+
+                    case 'mensaje':
+                        addMessage(mensaje.datos.texto || JSON.stringify(mensaje.datos));
+                        break;
+
+                    default:
+                        console.log('Mensaje desconocido:', mensaje);
+                }
+            } catch (error) {
+                console.error('Error al parsear mensaje:', error);
+                addMessage(event.data);
+            }
+        });
+
+        socket.addEventListener('close', () => {
+            console.log('❌ Desconectado del servidor');
+            addSystemMessage('Desconectado del servidor');
+        });
+
+        socket.addEventListener('error', (event) => {
+            console.error('⚠️ Error WebSocket:', event);
+            addSystemMessage('Error de conexión');
+        });
+
+        function sendMessage() {
+            const input = document.getElementById('message');
+            const texto = input.value.trim();
+
+            if (texto !== '' && socket.readyState === WebSocket.OPEN) {
+                socket.send(JSON.stringify({
+                    texto: texto,
+                    timestamp: new Date().toISOString()
+                }));
+
+                addMessage('[TÚ] ' + texto);
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function addMessage(text) {
+            const messagesDiv = document.getElementById('messages');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            messageElement.textContent = text;
+            messagesDiv.appendChild(messageElement);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addSystemMessage(text) {
+            const messagesDiv = document.getElementById('messages');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            messageElement.style.fontStyle = 'italic';
+            messageElement.style.color = 'gray';
+            messageElement.textContent = '>> ' + text;
+            messagesDiv.appendChild(messageElement);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function updateUserCount() {
+            document.getElementById('contador').textContent = 
+                `Usuarios conectados: ${usuariosConectados}`;
+        }
+    </script>
+</body>
+
+</html>

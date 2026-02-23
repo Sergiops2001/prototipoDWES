@@ -1,0 +1,4 @@
+LOG(2026-02-20T12:21:33.973Z) error: [JWT] [handleJWT.util | verifyToken] ERROR: JsonWebTokenError: invalid signature
+LOG(2026-02-20T12:21:50.078Z) error: [JWT] [handleJWT.util | verifyToken] ERROR: JsonWebTokenError: invalid signature
+LOG(2026-02-20T12:22:11.566Z) error: [JWT] [handleJWT.util | verifyToken] ERROR: JsonWebTokenError: invalid signature
+LOG(2026-02-20T12:23:16.013Z) error: [JWT] [handleJWT.util | verifyToken] ERROR: JsonWebTokenError: invalid signature
